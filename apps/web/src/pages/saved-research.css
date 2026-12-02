@@ -19,3 +19,29 @@
 .saved-state { padding: 28px; text-align: center; }
 .saved-state h2 { margin: 0 0 8px; }
 @media (max-width: 720px) { .saved-grid { grid-template-columns: 1fr; } }
+
+.saved-skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--cf-space-3);
+}
+
+.saved-card--skeleton {
+  display: grid;
+  min-height: 220px;
+  gap: var(--cf-space-4);
+}
+
+.saved-card--skeleton .cf-skeleton--card {
+  min-height: 120px;
+}
+
+.saved-card--skeleton .cf-skeleton:last-child {
+  width: 40%;
+}
+
+@media (max-width: 768px) {
+  .saved-skeleton-grid {
+    grid-template-columns: 1fr;
+  }
+}

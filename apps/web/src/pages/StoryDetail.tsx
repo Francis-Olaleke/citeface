@@ -10,6 +10,7 @@ import {
 } from "../services/stories";
 
 import { PublishedStoryOwnerActions } from "../components/PublishedStoryOwnerActions";
+import { EmptyState, Skeleton } from "../components/Ui";
 import { useAuth } from "../context/AuthContext";
 import "./story-detail.css";
 
@@ -163,34 +164,37 @@ function StoryDetail() {
 
       <main className="detail-main">
         {loading && (
-          <section className="detail-state" aria-live="polite">
-            <p>Loading research story...</p>
+          <section className="detail-skeleton" aria-live="polite" aria-label="Loading research story">
+            <Skeleton />
+            <Skeleton variant="card" />
+            <Skeleton />
+            <Skeleton />
+            <Skeleton />
           </section>
         )}
 
         {!loading && notFound && (
-          <section className="detail-state">
-            <h1>Research story not found</h1>
-            <p>
-              This story may be unavailable or may no longer be publicly
-              accessible.
-            </p>
-            <Link to="/">Return to discovery</Link>
-          </section>
+          <EmptyState
+            title="Research story not found"
+            description="This story may be unavailable or may no longer be publicly accessible."
+            action={<Link to="/">Return to discovery</Link>}
+          />
         )}
 
         {!loading && error && (
-          <section className="detail-state">
-            <h1>Unable to load this story</h1>
-            <p>{error}</p>
-            <button
-              type="button"
-              onClick={() => window.location.reload()}
-            >
-              Try again
-            </button>
-            <Link to="/">Return to discovery</Link>
-          </section>
+          <EmptyState
+            tone="error"
+            title="Unable to load this story"
+            description={error}
+            action={
+              <>
+                <button type="button" onClick={() => window.location.reload()}>
+                  Try again
+                </button>
+                <Link to="/">Return to discovery</Link>
+              </>
+            }
+          />
         )}
 
         {!loading && story && (

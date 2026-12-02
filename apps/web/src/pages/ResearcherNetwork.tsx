@@ -1,21 +1,13 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import CitefaceBrand from "../components/CitefaceBrand";
+import { Avatar, EmptyState, Skeleton } from "../components/Ui";
 import {
   getResearchers,
   ResearcherServiceError,
   type ResearcherDirectoryItem,
 } from "../services/researchers";
 import "./researcher-network.css";
-
-function getInitials(name: string) {
-  return name
-    .split(" ")
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part.charAt(0).toUpperCase())
-    .join("");
-}
 
 export default function ResearcherNetwork() {
   const [search, setSearch] = useState("");
@@ -102,23 +94,33 @@ export default function ResearcherNetwork() {
         </form>
 
         {loading && (
-          <section className="network-state" aria-live="polite">
-            Loading researchers...
+          <section className="network-skeleton-grid" aria-live="polite" aria-label="Loading researchers">
+            {[0, 1, 2, 3].map((item) => (
+              <article className="network-researcher" key={item}>
+                <Skeleton variant="circle" />
+                <div className="network-skeleton-copy">
+                  <Skeleton />
+                  <Skeleton />
+                  <Skeleton />
+                </div>
+              </article>
+            ))}
           </section>
         )}
 
         {!loading && error && (
-          <section className="network-state" role="alert">
-            <h2>Unable to load researchers</h2>
-            <p>{error}</p>
-          </section>
+          <EmptyState
+            tone="error"
+            title="Unable to load researchers"
+            description={error}
+          />
         )}
 
         {!loading && !error && researchers.length === 0 && (
-          <section className="network-state">
-            <h2>No researchers found</h2>
-            <p>Try a broader name or headline.</p>
-          </section>
+          <EmptyState
+            title="No researchers found"
+            description="Try a broader name or headline."
+          />
         )}
 
         {!loading && !error && researchers.length > 0 && (
@@ -133,15 +135,11 @@ export default function ResearcherNetwork() {
                     aria-label={`View ${researcher.displayName}'s profile`}
                   >
                     <span className="network-avatar">
-                      {profile?.profileImageUrl ? (
-                        <img
-                          src={profile.profileImageUrl}
-                          alt=""
-                          onError={(event) => event.currentTarget.remove()}
-                        />
-                      ) : (
-                        getInitials(researcher.displayName)
-                      )}
+                      <Avatar
+                        name={researcher.displayName}
+                        src={profile?.profileImageUrl}
+                        size="lg"
+                      />
                     </span>
                   </Link>
                   <div className="network-researcher-body">

@@ -30,6 +30,7 @@ import CommunityDetail from "./pages/CommunityDetail";
 import "./styles/design-system.css";
 import "./styles/notifications.css";
 import "./styles/brand-identity.css";
+import "./components/Ui.css";
 
 function ProtectedRoute() {
   const { user, loading, error } = useAuth();

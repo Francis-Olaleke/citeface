@@ -244,3 +244,29 @@
     flex-direction: column;
   }
 }
+
+.network-skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--cf-space-3);
+}
+
+.network-skeleton-grid .network-researcher {
+  align-items: flex-start;
+}
+
+.network-skeleton-copy {
+  display: grid;
+  flex: 1;
+  gap: var(--cf-space-2);
+}
+
+.network-skeleton-copy .cf-skeleton:last-child {
+  width: 55%;
+}
+
+@media (max-width: 720px) {
+  .network-skeleton-grid {
+    grid-template-columns: 1fr;
+  }
+}

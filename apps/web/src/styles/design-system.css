@@ -6,72 +6,113 @@
 :root {
   color-scheme: light;
 
-  /* Typography */
-  --cf-font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --cf-font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* Typography scale */
+  --cf-font-body: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --cf-font-display: var(--cf-font-body);
+  --cf-text-12: 0.75rem;
+  --cf-text-14: 0.875rem;
+  --cf-text-16: 1rem;
+  --cf-text-18: 1.125rem;
+  --cf-text-20: 1.25rem;
+  --cf-text-24: 1.5rem;
+  --cf-text-32: 2rem;
+  --cf-text-xs: var(--cf-text-12);
+  --cf-text-sm: var(--cf-text-14);
+  --cf-text-base: var(--cf-text-16);
+  --cf-text-lg: var(--cf-text-18);
+  --cf-text-xl: var(--cf-text-20);
+  --cf-text-2xl: var(--cf-text-24);
+  --cf-text-3xl: var(--cf-text-32);
+  --cf-text-4xl: var(--cf-text-32);
+  --cf-leading-body: 1.5;
+  --cf-leading-heading: 1.25;
 
-  --cf-text-xs: 0.75rem;
-  --cf-text-sm: 0.875rem;
-  --cf-text-base: 1rem;
-  --cf-text-lg: 1.125rem;
-  --cf-text-xl: 1.375rem;
-  --cf-text-2xl: 1.75rem;
-  --cf-text-3xl: clamp(2rem, 4vw, 2.75rem);
-  --cf-text-4xl: clamp(2.5rem, 5vw, 3.5rem);
-
-  /* Citeface core identity */
-  --cf-blue: #246BDF;
-  --cf-blue-dark: #1D55BB;
+  /* Brand: one primary action color */
+  --cf-primary: #246BDF;
+  --cf-primary-hover: #1D55BB;
+  --cf-blue: var(--cf-primary);
+  --cf-blue-dark: var(--cf-primary-hover);
   --cf-blue-deep: #17315B;
   --cf-orange: #F0922E;
   --cf-orange-dark: #B85F0D;
 
-  /* Supporting colour family */
+  /* Neutral scale */
+  --cf-gray-50: #FAFAF9;
+  --cf-gray-100: #F3F2EF;
+  --cf-gray-200: #E8E6E1;
+  --cf-gray-300: #D4D0C8;
+  --cf-gray-400: #A8A49C;
+  --cf-gray-500: #7A786F;
+  --cf-gray-600: #626159;
+  --cf-gray-700: #484841;
+  --cf-gray-800: #30302B;
+  --cf-gray-900: #1C1C19;
+
+  /* Semantic colors */
+  --cf-success: #17855B;
+  --cf-success-soft: #EAF6EF;
+  --cf-warning: #9A6700;
+  --cf-warning-soft: #FFF4D6;
+  --cf-error: #B42318;
+  --cf-error-soft: #FEF0EE;
+  --cf-info: var(--cf-primary);
+  --cf-info-soft: #EAF2FF;
+
+  /* Legacy supporting accents */
   --cf-teal: #238F84;
   --cf-coral: #E36B50;
   --cf-violet: #7654D8;
   --cf-sky: #4F96EC;
 
-  /* Text */
-  --cf-ink: #1B2A41;
-  --cf-text: #46566E;
-  --cf-muted: #6C7A90;
-  --cf-subtle: #8E9BB0;
-
-  /* Surfaces */
-  --cf-background: #F5F8FD;
+  /* Light theme surfaces and text */
+  --cf-background: #F3F2EF;
   --cf-surface: #FFFFFF;
-  --cf-surface-soft: #F8FAFE;
-  --cf-surface-blue: #EAF2FF;
+  --cf-surface-soft: var(--cf-gray-50);
+  --cf-surface-raised: #FFFFFF;
+  --cf-surface-blue: var(--cf-info-soft);
   --cf-surface-orange: #FFF3E5;
   --cf-surface-teal: #E9F6F2;
   --cf-surface-violet: #F1EDFE;
+  --cf-ink: var(--cf-gray-900);
+  --cf-text: var(--cf-gray-700);
+  --cf-muted: var(--cf-gray-600);
+  --cf-subtle: var(--cf-gray-500);
 
   /* Borders and interaction */
-  --cf-border: #E2E9F3;
-  --cf-border-strong: #CBD8E9;
-  --cf-focus: rgba(36, 107, 223, 0.24);
+  --cf-border: #DDDAD4;
+  --cf-border-strong: #C8C4BB;
+  --cf-focus: rgba(36, 107, 223, 0.28);
 
-  /* Elevation */
-  --cf-shadow-sm: 0 2px 8px rgba(23, 49, 91, 0.05);
-  --cf-shadow-md: 0 10px 30px rgba(23, 49, 91, 0.08);
-  --cf-shadow-lg: 0 20px 50px rgba(23, 49, 91, 0.12);
+  /* Elevation: border-led, shadows kept subtle */
+  --cf-shadow-sm: 0 1px 2px rgba(28, 28, 25, 0.04);
+  --cf-shadow-md: 0 4px 12px rgba(28, 28, 25, 0.07);
+  --cf-shadow-lg: 0 8px 24px rgba(28, 28, 25, 0.10);
 
-  /* Shape and spacing */
-  --cf-radius-sm: 10px;
+  /* Shape */
+  --cf-radius-card: 8px;
+  --cf-radius-media: 12px;
+  --cf-radius-sm: var(--cf-radius-card);
   --cf-radius-md: 16px;
-  --cf-radius-lg: 22px;
-  --cf-radius-xl: 28px;
+  --cf-radius-lg: 16px;
+  --cf-radius-xl: 16px;
   --cf-radius-pill: 999px;
+  --cf-radius-avatar: 999px;
 
+  /* 4px spacing grid */
   --cf-space-1: 4px;
   --cf-space-2: 8px;
   --cf-space-3: 12px;
   --cf-space-4: 16px;
-  --cf-space-5: 20px;
   --cf-space-6: 24px;
   --cf-space-8: 32px;
-  --cf-space-10: 40px;
+  --cf-space-12: 48px;
+
+  /* Motion and icons */
+  --cf-motion-duration: 200ms;
+  --cf-motion-duration-fast: 150ms;
+  --cf-motion-ease: ease-out;
+  --cf-icon-sm: 20px;
+  --cf-icon-md: 24px;
 
   font-family: var(--cf-font-body);
   font-size: 16px;
@@ -81,6 +122,58 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --cf-background: #0B0B0F;
+  --cf-surface: #141419;
+  --cf-surface-soft: #18181E;
+  --cf-surface-raised: #1C1C23;
+  --cf-surface-blue: #14233F;
+  --cf-surface-orange: #352817;
+  --cf-surface-teal: #15332E;
+  --cf-surface-violet: #281D43;
+  --cf-ink: #F5F5F2;
+  --cf-text: #D1D1CA;
+  --cf-muted: #A9A9A1;
+  --cf-subtle: #898982;
+  --cf-border: #303036;
+  --cf-border-strong: #45454D;
+  --cf-success-soft: #163429;
+  --cf-warning-soft: #392F1A;
+  --cf-error-soft: #3A1E1C;
+  --cf-info-soft: #14233F;
+  --cf-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --cf-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.28);
+  --cf-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.36);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --cf-background: #0B0B0F;
+    --cf-surface: #141419;
+    --cf-surface-soft: #18181E;
+    --cf-surface-raised: #1C1C23;
+    --cf-surface-blue: #14233F;
+    --cf-surface-orange: #352817;
+    --cf-surface-teal: #15332E;
+    --cf-surface-violet: #281D43;
+    --cf-ink: #F5F5F2;
+    --cf-text: #D1D1CA;
+    --cf-muted: #A9A9A1;
+    --cf-subtle: #898982;
+    --cf-border: #303036;
+    --cf-border-strong: #45454D;
+    --cf-success-soft: #163429;
+    --cf-warning-soft: #392F1A;
+    --cf-error-soft: #3A1E1C;
+    --cf-info-soft: #14233F;
+    --cf-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24);
+    --cf-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.28);
+    --cf-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.36);
+  }
 }
 
 *,
@@ -102,7 +195,7 @@ body {
   margin: 0;
   font-family: var(--cf-font-body);
   font-size: var(--cf-text-base);
-  line-height: 1.65;
+  line-height: var(--cf-leading-body);
   color: var(--cf-ink);
   background:
     radial-gradient(ellipse at 5% 0%, rgba(36, 107, 223, 0.075), transparent 34%),
@@ -123,9 +216,27 @@ h5,
 h6 {
   font-family: var(--cf-font-display);
   color: var(--cf-ink);
-  font-weight: 750;
-  line-height: 1.2;
-  letter-spacing: -0.035em;
+  font-weight: 700;
+  line-height: var(--cf-leading-heading);
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: clamp(var(--cf-text-24), 5vw, var(--cf-text-32));
+}
+
+h2 {
+  font-size: clamp(var(--cf-text-20), 3vw, var(--cf-text-24));
+}
+
+h3 {
+  font-size: var(--cf-text-18);
+}
+
+h4,
+h5,
+h6 {
+  font-size: var(--cf-text-16);
 }
 
 button,
@@ -137,6 +248,15 @@ select {
 
 button {
   -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--cf-motion-duration-fast) var(--cf-motion-ease),
+    border-color var(--cf-motion-duration-fast) var(--cf-motion-ease),
+    color var(--cf-motion-duration-fast) var(--cf-motion-ease),
+    transform var(--cf-motion-duration-fast) var(--cf-motion-ease);
+}
+
+button:not(:disabled):active {
+  transform: scale(0.98);
 }
 
 a {
@@ -151,6 +271,40 @@ a {
 :focus-visible {
   outline: 3px solid var(--cf-focus);
   outline-offset: 3px;
+}
+
+.cf-icon {
+  width: var(--cf-icon-md);
+  height: var(--cf-icon-md);
+  flex: 0 0 var(--cf-icon-md);
+}
+
+.cf-icon--sm {
+  width: var(--cf-icon-sm);
+  height: var(--cf-icon-sm);
+  flex-basis: var(--cf-icon-sm);
+}
+
+.cf-skeleton {
+  overflow: hidden;
+  border-radius: var(--cf-radius-card);
+  background: var(--cf-gray-200);
+  animation: cf-skeleton-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes cf-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+:root[data-theme="dark"] body,
+:root:not([data-theme="light"]) body {
+  background: var(--cf-background);
 }
 
 @media (prefers-reduced-motion: reduce) {

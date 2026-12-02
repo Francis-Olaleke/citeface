@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import CitefaceBrand from "../components/CitefaceBrand";
+import { EmptyState, Skeleton } from "../components/Ui";
 import { getSavedStories, setStorySaved, type FeedStory } from "../services/stories";
 import "./saved-research.css";
 
@@ -45,13 +46,25 @@ export default function SavedResearch() {
           <h1>Saved research</h1>
           <p>Research stories you want to revisit and share.</p>
         </section>
-        {loading && <section className="saved-state">Loading saved research...</section>}
-        {!loading && error && <section className="saved-state" role="alert">{error}</section>}
-        {!loading && !error && stories.length === 0 && (
-          <section className="saved-state">
-            <h2>No saved research yet</h2>
-            <p>Save published stories from the discovery feed to build your library.</p>
+        {loading && (
+          <section className="saved-skeleton-grid" aria-live="polite" aria-label="Loading saved research">
+            {[0, 1, 2].map((item) => (
+              <article className="saved-card saved-card--skeleton" key={item}>
+                <Skeleton />
+                <Skeleton variant="card" />
+                <Skeleton />
+              </article>
+            ))}
           </section>
+        )}
+        {!loading && error && (
+          <EmptyState tone="error" title="Unable to load saved research" description={error} />
+        )}
+        {!loading && !error && stories.length === 0 && (
+          <EmptyState
+            title="No saved research yet"
+            description="Save published stories from the discovery feed to build your library."
+          />
         )}
         {!loading && !error && stories.length > 0 && (
           <section className="saved-grid">

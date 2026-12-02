@@ -266,6 +266,29 @@
     padding: 12px 18px;
   }
 
+  .detail-skeleton {
+    display: grid;
+    gap: var(--cf-space-4);
+    min-height: 420px;
+    padding: var(--cf-space-6);
+    border: 1px solid var(--cf-border);
+    border-radius: var(--cf-radius-card);
+    background: var(--cf-surface);
+  }
+
+  .detail-skeleton > .cf-skeleton:first-child {
+    width: 72%;
+    height: var(--cf-text-32);
+  }
+
+  .detail-skeleton > .cf-skeleton--card {
+    min-height: 220px;
+  }
+
+  .detail-skeleton > .cf-skeleton:not(:first-child):not(.cf-skeleton--card) {
+    height: var(--cf-space-4);
+  }
+
   .detail-main {
     width: min(100% - 20px, 850px);
     margin-top: 18px;

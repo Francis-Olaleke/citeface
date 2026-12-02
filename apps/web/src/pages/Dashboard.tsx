@@ -5,6 +5,7 @@ import MyDrafts from "../components/MyDrafts";
 import CitefaceBrand from "../components/CitefaceBrand";
 import ResearchDraftEditor from "../components/ResearchDraftEditor";
 import ResearchStoryComposer from "../components/ResearchStoryComposer";
+import { Avatar, Button, EmptyState, Skeleton } from "../components/Ui";
 
 import { useAuth } from "../context/AuthContext";
 import { removeProfileImage, uploadProfileImage } from "../services/profile-images";
@@ -803,28 +804,18 @@ const [showStoryComposer, setShowStoryComposer] = useState(false);
 ) : (
   <section className="panel composer">
     <div className="composer-top">
-      <div className="profile-avatar">
-        {user?.profileImageUrl ? (
-          <img
-            className="profile-avatar-image"
-            src={user.profileImageUrl}
-            alt=""
-          />
-        ) : initials}
-      </div>
-      <div
+      <Avatar
+        name={user?.displayName ?? "Citeface"}
+        src={user?.profileImageUrl}
+        size="md"
+      />
+      <button
+        type="button"
         className="composer-placeholder"
         onClick={() => setShowStoryComposer(true)}
-        role="button"
-        tabIndex={0}
-        onKeyDown={(event) => {
-          if (event.key === "Enter" || event.key === " ") {
-            setShowStoryComposer(true);
-          }
-        }}
       >
         What research or idea would you like to share?
-      </div>
+      </button>
     </div>
 
     <div className="composer-actions">
@@ -1001,8 +992,20 @@ const [showStoryComposer, setShowStoryComposer] = useState(false);
           </section>
 
           {loadingStories && (
-            <section className="panel feed-state" aria-live="polite">
-              <p>Loading research stories...</p>
+            <section className="story-skeleton-list" aria-live="polite" aria-label="Loading research stories">
+              {[0, 1, 2].map((item) => (
+                <article className="panel story-card story-card--skeleton" key={item}>
+                  <div className="story-skeleton-header">
+                    <Skeleton variant="circle" />
+                    <div>
+                      <Skeleton />
+                      <Skeleton />
+                    </div>
+                  </div>
+                  <Skeleton variant="card" />
+                  <Skeleton />
+                </article>
+              ))}
             </section>
           )}
 
